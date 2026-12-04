@@ -246,8 +246,11 @@ DEBUG_ENER_DRIFT=0.0
     temp_nrexpolin(:,:)=0
     temp_nrexpolnb(:,:)=0
     call qcann_polar_group(3)
+
     call qcann_polar_group(2)
+
     call qcann_polar_group(1)
+
 
     ! Martin : keep the biggest size as the effective size, to make sure we  iterate through all elements
     do i=1,n
@@ -295,11 +298,14 @@ DEBUG_ENER_DRIFT=0.0
 
     call setup_charge_step_2(1,3)
     call setup_charge_step_2(1,2)
+
+
     call setup_charge_step_3()
 
 
     call setup_charge_step_4(1,3)
     call setup_charge_step_4(1,2)
+
 
     deallocate(temp_which_dpg)
     deallocate(temp_nrpolnb)

@@ -1398,6 +1398,10 @@ subroutine qcann_polar_group(limit)
     iaa(:)=iaa_limits(:,limit)
     fudge(:)=fudge_limits(:,limit)
 
+
+
+
+!    print *,"limit",limit
     if (limit.eq.2) then
         temp_save(:)=attyp(:)
         temp_bio_save(:)=b_type(:)
@@ -1408,10 +1412,8 @@ subroutine qcann_polar_group(limit)
     else if (limit.eq.3) then
         temp_save(:)=attyp(:)
         temp_bio_save(:)=b_type(:)
-        do i=1,n
-            b_type(i)=transform_table(b_type(i))
-            attyp(i)=bio_ljtyp(b_type(i))
-        end do
+        ! Must not add things that would transform non histidines
+
         do i=1,nhis
             do j=1,at(his_state(i,1))%nsc
                 b_type(at(his_state(i,1))%sc(j))=transform_table(his_eqv_table(b_type(at(his_state(i,1))%sc(j))))
@@ -1419,6 +1421,7 @@ subroutine qcann_polar_group(limit)
             end do
         end do
     end if
+
     call polar_groups()
     kk=0
     do rs=1,nseq
@@ -1484,9 +1487,11 @@ subroutine qcann_polar_group(limit)
     else if (limit.eq.3) then
         atq_limits(:,4)=atq(:)
     end if
+
     ! Return to the actual biotypes
     if (limit.ne.1) then
         b_type(:)=temp_bio_save(:)
+        attyp(:)=temp_save(:)
         do rs=1,nseq
             at(rs)%npol=0
             deallocate(fudge(rs)%elin)
@@ -1507,10 +1512,6 @@ subroutine qcann_polar_group(limit)
         deallocate(cglst%it)
         deallocate(cglst%nc)
         deallocate(cglst%tc)
-    end if
-    if (limit.ne.1) then
-        b_type(:)=temp_bio_save(:)
-        attyp(:)=temp_save(:)
     end if
 end subroutine
 
@@ -1579,13 +1580,9 @@ subroutine setup_charge_step_2(limit1,limit2)
                     ats_temp(rs,limit1)%dpgrp(dp)%nats=ats_temp(rs,limit2)%dpgrp(dp)%nats
                     ! Why was this deallocated when it could not possibly be allocated in the first place
 !                    deallocate(ats_temp(rs,limit1)%dpgrp(dp)%ats)
-
                     allocate(ats_temp(rs,limit1)%dpgrp(dp)%ats(ats_temp(rs,limit1)%dpgrp(dp)%nats))
-
                     ats_temp(rs,limit1)%dpgrp(dp)%ats(:)=ats_temp(rs,limit2)%dpgrp(dp)%ats(:)
-
                     ats_temp(rs,limit1)%dpgrp(dp)%cgn=ats_temp(rs,limit2)%dpgrp(dp)%cgn
-
                 end do
             else
                 ats_temp(rs,limit2)%ndpgrps=ats_temp(rs,limit1)%ndpgrps
@@ -1686,8 +1683,9 @@ subroutine setup_charge_step_3()
                 good=.false.
             end if
         end do
+
         if (good.eqv..false.) then
-                atq_limits(at(rs)%dpgrp(i)%ats(:),2)=0
+            atq_limits(at(rs)%dpgrp(i)%ats(:),2)=0
         end if
     end do
   end do
