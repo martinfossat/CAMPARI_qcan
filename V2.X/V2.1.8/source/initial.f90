@@ -196,9 +196,15 @@ subroutine initialize_charge_state_cste_net_Q() ! The advantage of the constant 
     else if (read_charge_state) then
         i=CEILING(random()*(n_charge_states))
         seq_q_state(1:n_res)=q_states(i,:)
+        if (size(q_states(1,:)).eq.0) then
+            hsq_freq=0.0
+        end if
     else if (read_start_state) then
         call read_charge_states()
         seq_q_state(1:n_res)=q_states(1,:)
+        if (size(q_states(1,:)).eq.0) then
+            hsq_freq=0.0
+        end if
     else
         do while (net_q.ne.tot_QX) ! All this isn't very efficient, but it is only initialization anyway
             call RANDOM_NUMBER(r)
