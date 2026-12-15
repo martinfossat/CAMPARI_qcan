@@ -181,8 +181,6 @@ subroutine read_charge_states() !Martin added
     
     end do 
   end do
-  print *,'q_states',q_states(:,:)
-
 
 !  allocate(acc%HSQ_state_tries(n_charge_states,n_charge_states))
 !  allocate(acc%HSQ_state_acc(n_charge_states,n_charge_states))

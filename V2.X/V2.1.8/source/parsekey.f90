@@ -1066,6 +1066,7 @@ if (which.eq.2) then
 !              1: only propose moves between charge states present in the charge state file
 !              2: Read the first state from the charge state file as a initial states, but propose any charge state move
 !              3: Start with a random state and propose any charge state move
+!              I should try and implement
               if (choice.eq.1) then
                   read_charge_state=.true.
                   read_start_state=.false.
