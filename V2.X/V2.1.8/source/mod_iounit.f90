@@ -40,7 +40,6 @@
 module iounit
 !
   integer ilog,std_f_out,std_f_in
-  integer HSQ_acc,HSQ_tries,HSQ_summary,HSQ_ratio
   parameter (std_f_out=6)
   parameter (std_f_in=5)
 !

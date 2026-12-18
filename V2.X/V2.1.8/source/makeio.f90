@@ -1030,51 +1030,51 @@ subroutine makeio(mode)
         val_det_file='values_detail.dat' !martin 
         keep_track_q='charge_state.dat' 
         pka_test_file_limits='values_limits.dat'
-        HSQ_tries_file="HSQ_tries_summary.dat"
-        HSQ_acc_file="HSQ_moves_acc_summary.dat"
-        HSQ_acc_ratio="HSQ_moves_acc_ratio.dat"
-        HSQ_acc_summary="HSQ_moves_summary.dat"
-        inquire(file=HSQ_tries_file,exist=exists)
-        if (exists.EQV..true.) then
-            HSQ_tries = freeunit()
-            open (unit=HSQ_tries,file=HSQ_tries_file,status='old')
-            close(unit=HSQ_tries,status='delete')
-        end if
-        HSQ_tries  = freeunit()
-        open (unit=HSQ_tries,file=HSQ_tries_file,status='new') 
-        test_file18open = .true.
-
-        inquire(file=HSQ_acc_file,exist=exists)
-        if (exists.EQV..true.) then
-            HSQ_acc = freeunit()
-            open (unit=HSQ_acc,file=HSQ_acc_file,status='old')
-            close(unit=HSQ_acc,status='delete')
-        end if
-        HSQ_acc = freeunit()
-        open (unit=HSQ_acc,file=HSQ_acc_file,status='new') 
-        test_file19open = .true.
-
-        
-        inquire(file=HSQ_acc_ratio,exist=exists)
-        if (exists.EQV..true.) then
-            HSQ_ratio = freeunit()
-            open (unit=HSQ_ratio,file=HSQ_acc_ratio,status='old')
-            close(unit=HSQ_ratio,status='delete')
-        end if
-        HSQ_ratio = freeunit()
-        open (unit=HSQ_ratio,file=HSQ_acc_ratio,status='new') 
-        test_file20open = .true.
-
-      
-        inquire(file=HSQ_acc_summary,exist=exists)
-        if (exists.EQV..true.) then
-            HSQ_summary = freeunit()
-            open (unit=HSQ_summary,file=HSQ_acc_summary,status='old')
-            close(unit=HSQ_summary,status='delete')
-        end if
-        HSQ_summary = freeunit()
-        open (unit=HSQ_summary,file=HSQ_acc_summary,status='new') 
-        test_file21open = .true.
+!        HSQ_tries_file="HSQ_tries_summary.dat"
+!        HSQ_acc_file="HSQ_moves_acc_summary.dat"
+!        HSQ_acc_ratio="HSQ_moves_acc_ratio.dat"
+!        HSQ_acc_summary="HSQ_moves_summary.dat"
+!        inquire(file=HSQ_tries_file,exist=exists)
+!        if (exists.EQV..true.) then
+!            HSQ_tries = freeunit()
+!            open (unit=HSQ_tries,file=HSQ_tries_file,status='old')
+!            close(unit=HSQ_tries,status='delete')
+!        end if
+!        HSQ_tries  = freeunit()
+!        open (unit=HSQ_tries,file=HSQ_tries_file,status='new')
+!        test_file18open = .true.
+!
+!        inquire(file=HSQ_acc_file,exist=exists)
+!        if (exists.EQV..true.) then
+!            HSQ_acc = freeunit()
+!            open (unit=HSQ_acc,file=HSQ_acc_file,status='old')
+!            close(unit=HSQ_acc,status='delete')
+!        end if
+!        HSQ_acc = freeunit()
+!        open (unit=HSQ_acc,file=HSQ_acc_file,status='new')
+!        test_file19open = .true.
+!
+!
+!        inquire(file=HSQ_acc_ratio,exist=exists)
+!        if (exists.EQV..true.) then
+!            HSQ_ratio = freeunit()
+!            open (unit=HSQ_ratio,file=HSQ_acc_ratio,status='old')
+!            close(unit=HSQ_ratio,status='delete')
+!        end if
+!        HSQ_ratio = freeunit()
+!        open (unit=HSQ_ratio,file=HSQ_acc_ratio,status='new')
+!        test_file20open = .true.
+!
+!
+!        inquire(file=HSQ_acc_summary,exist=exists)
+!        if (exists.EQV..true.) then
+!            HSQ_summary = freeunit()
+!            open (unit=HSQ_summary,file=HSQ_acc_summary,status='old')
+!            close(unit=HSQ_summary,status='delete')
+!        end if
+!        HSQ_summary = freeunit()
+!        open (unit=HSQ_summary,file=HSQ_acc_summary,status='new')
+!        test_file21open = .true.
         if (debug_pka.eqv..true.) then
             inquire(file=pka_test_file_limits,exist=exists)
             if (exists.EQV..true.) then

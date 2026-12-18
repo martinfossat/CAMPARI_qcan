@@ -170,7 +170,7 @@ subroutine do_HSQ_walk(istep) !This subroutine will contain all the steps of the
     RTYPE diff
     integer, intent(in) :: istep
     logical moveok
-    
+
     tab = char(9)
     edum(:)=0.0
     save_es(:)=esterms(:)
@@ -205,9 +205,9 @@ subroutine do_HSQ_walk(istep) !This subroutine will contain all the steps of the
         write(ilog,*) "Fatal. You have to specify a mode if you are going to use HSQ."
         call fexit()
     end if 
-!    if (read_charge_state) then
-!        acc%HSQ_state_tries(acc%curr_tries(1),acc%curr_tries(2))=acc%HSQ_state_tries(acc%curr_tries(1),acc%curr_tries(2))+1
-!    end if
+    if (read_charge_state) then
+        acc%HSQ_state_tries(acc%curr_tries(1),acc%curr_tries(2))=acc%HSQ_state_tries(acc%curr_tries(1),acc%curr_tries(2))+1
+    end if
 
     if (hsq_steps.ne.0) then
         ! HSQ part

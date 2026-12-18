@@ -35,9 +35,6 @@
 !--------------------------------------------------------------------------!
 !
 #include "macros.i"
-
-
-
 subroutine initialize_charge_state_cste_net_Q() ! The advantage of the constant net charge is that the number of free proton is kept 
     !constant
     ! Of course, the FOS will vary a lot.
@@ -51,7 +48,6 @@ subroutine initialize_charge_state_cste_net_Q() ! The advantage of the constant 
     use iounit
     use system
     use martin_own
-    
     implicit none
     integer pos_ion(nseq),pi_c
     integer neg_ion(nseq),ni_c
@@ -154,12 +150,16 @@ subroutine initialize_charge_state_cste_net_Q() ! The advantage of the constant 
         &,res_n,"non ionizable negative residues "
         call fexit()
     end if
-    if (read_charge_state.eqv..true.) then
+
+    ! Charge state list reading
+    if ((read_charge_state.eqv..true.).or.(read_start_state.eqv..true.)) then
         call read_charge_states()
-        if (n_charge_states.eq.1) then 
-            hsq_freq=0.0
-        end if
     end if
+    ! Check that we actually expect multiple charge states
+     if ((tot_QX.eq.pr_c+res_p-res_n).or.((tot_QX.eq.-nr_c+res_p-res_n).and.(nhis.eq.0))) then
+            !This is to make sure no infinite loop will happen
+            hsq_freq=0.0
+     end if
     ! Martin : Truned that off to avoid preferential protonation that is due to the more stable ion.
     ! Does not matter given that the walk is in a net charge dimension.
     if ((nr_c.eq.0).and.(pr_c.eq.0)) then
@@ -185,26 +185,28 @@ subroutine initialize_charge_state_cste_net_Q() ! The advantage of the constant 
         end if
     end do
     if ((pdb_analyze).and.(do_hsq_CROSS)) then
+        ! In this particualr case, we will loop over all charge states, so we start at the first one
         seq_q_state(1:n_res)=q_states(1,:)
     else if (pdb_analyze) then
         ! If this is an analysis run, read the charge states from the charge vs step file
         ! (only for the normal analysis mode)
         ! First allocate q_vs_T
+        ! To my knowledge, that was never tested
         allocate(q_vs_t(nsim,n_res))
         call read_qinfile()
         seq_q_state(1:n_res)=q_vs_t(1,:)
     else if (read_charge_state) then
-        i=CEILING(random()*(n_charge_states))
-        seq_q_state(1:n_res)=q_states(i,:)
-        if (size(q_states(1,:)).eq.0) then
-            hsq_freq=0.0
+        if (read_start_state) then
+            seq_q_state(1:n_res)=q_states(1,:)
+        else
+            i=CEILING(random()*(n_charge_states))
+            seq_q_state(1:n_res)=q_states(i,:)
         end if
+        allocate(acc%curr_tries(2))
+        allocate(acc%HSQ_state_tries(n_charge_states,n_charge_states))
+        allocate(acc%HSQ_state_acc(n_charge_states,n_charge_states))
     else if (read_start_state) then
-        call read_charge_states()
         seq_q_state(1:n_res)=q_states(1,:)
-        if (size(q_states(1,:)).eq.0) then
-            hsq_freq=0.0
-        end if
     else
         do while (net_q.ne.tot_QX) ! All this isn't very efficient, but it is only initialization anyway
             call RANDOM_NUMBER(r)

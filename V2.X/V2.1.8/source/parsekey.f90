@@ -1066,6 +1066,7 @@ if (which.eq.2) then
 !              1: only propose moves between charge states present in the charge state file
 !              2: Read the first state from the charge state file as a initial states, but propose any charge state move
 !              3: Start with a random state and propose any charge state move
+!              4: Read start and charge sattes
 !              I should try and implement
               if (choice.eq.1) then
                   read_charge_state=.true.
@@ -1076,6 +1077,9 @@ if (which.eq.2) then
               else if (choice.eq.3) then
                   read_charge_state=.false.
                   read_start_state=.false.
+              else if (choice.eq.4) then
+                  read_charge_state=.true.
+                  read_start_state=.true.
               end if
 
             else if (keyword(1:13) .eq. 'FMCSC_BATH_E ') then ! 
